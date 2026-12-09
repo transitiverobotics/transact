@@ -10,10 +10,7 @@ import { Login } from './components/login.js';
 
 import { getLogger} from '@transitive-sdk/utils-web';
 import DashBoard from './dashboard.js';
-
-const log = getLogger('App');
-log.setLevel('debug');
-
+import { Test } from './test.jsx';
 
 function App() {
   return (
@@ -23,6 +20,7 @@ function App() {
           <Routes>
             <Route path='/login' element={<Login/>} />
             <Route path='/dashboard/*' element={<DashBoard/>} />
+            <Route path='/test/*' element={<Test/>} />
             <Route path='*' element={<Navigate to='/dashboard/devices' />} />
           </Routes>
         </UserContextProvider>

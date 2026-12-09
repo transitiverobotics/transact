@@ -1,5 +1,5 @@
 import { HeartPulse, Joystick, SlidersHorizontal, Terminal, Video, MapPinned,
-    Cctv, LockKeyhole }from 'lucide-react';
+    Cctv, LockKeyhole } from 'lucide-react';
 
 import { Capability } from '@models/device';
 
@@ -67,6 +67,39 @@ export const capabilities: Record<string, Capability> = {
       timeout: '1800',
       type: 'videotestsrc',
       type_1:'videotestsrc',
+      kids: [
+        <div>
+          Just an example of how to pass React elements to Transitive
+          capabilities
+        </div>
+      ],
+      // When using VR:
+      defineXRLayers: ({
+        // '@react-three/fiber': { },
+        '@react-three/xr': { XRLayer },
+        '@react-three/uikit': { Container, Text: UIKitText },
+        '@react-three/uikit-default': { Button: UIKitButton }
+      }) => [
+        <XRLayer position={[-0.5, 1.5, -3.5]} scale={0.5} key='xr1' >
+          {/* Create 3D objects */}
+          <mesh position={[1.3, -1.3, 0]}>
+            <boxGeometry />
+            <meshBasicMaterial color="red" />
+          </mesh>
+          {/* Use UIKit to build a 2D GUI in the 3D scene
+          https://pmndrs.github.io/uikit/docs/getting-started/introduction */}
+          <Container>
+            <UIKitButton
+              height={460}
+              width={800}
+              hover={{ color: 'green' }}
+              onClick={() => console.log('clicked')}
+            >
+              <UIKitText fontSize={72}>click me</UIKitText>
+            </UIKitButton>
+          </Container>
+        </XRLayer>
+      ]
     }
   },
   terminal: {
