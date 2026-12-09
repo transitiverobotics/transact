@@ -32,7 +32,11 @@ const Capability = (props) => {
       host={host}
       ssl={!insecure}
       {...props}
-      />
+    >
+      <div>This is my child; it will appear in `react_children` inside the
+        capability from where it can be used for customization.
+      </div>
+    </TransitiveCapability>
   </>;
 };
 

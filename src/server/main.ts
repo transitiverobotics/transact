@@ -1,5 +1,6 @@
 import express from 'express';
-import ViteExpress from 'vite-express';
+// import ViteExpress from 'vite-express';
+import { createServer } from 'vite';
 import jwt from 'jsonwebtoken';
 import dotenv from 'dotenv';
 import dotenvExpand from 'dotenv-expand';
@@ -26,6 +27,7 @@ const basePort = process.env.PORT || 3000;
 
 const app = express();
 app.use(express.json());
+
 FileStore(session);
 
 const fileStoreOptions = {
@@ -159,10 +161,17 @@ const start = async () => {
     stopPort: basePort + 1000 // maximum port
   });
 
-  ViteExpress.listen(app, port, () => {
-    console.log(`Server is listening on port ${port}`);
-    console.log(`Now open: http://localhost:${port}`);
+  const vite = await createServer({
+    server: { middlewareMode: true }
   });
+
+  app.use(vite.middlewares);
+
+  // ViteExpress.listen(app, port, () => {
+  //   console.log(`Server is listening on port ${port}`);
+  //   console.log(`Now open: http://localhost:${port}`);
+  // });
+  app.listen(port);
 }
 
 start();

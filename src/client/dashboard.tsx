@@ -23,9 +23,6 @@ log.setLevel('debug');
 
 function DashBoard() {
   const {ready} = useContext(UserContext);
-  const capabilitiesWithRoutes = useMemo(() => {
-    return _.pickBy(capabilities, (capability: Capability) => capability.route);
-  }, [capabilities]);
 
   if (!ready) {
     return <div>Loading...</div>;
@@ -63,8 +60,8 @@ function DashBoard() {
             element={<DevicesSection />} />
           <Route key='device-section' path='/devices/:deviceId'
             element={<DeviceSection />} />
-            {_.map(capabilitiesWithRoutes, (capability: Capability, capabilityKey: string) => (
-                <Route
+          {_.map(capabilities, (capability: Capability, capabilityKey: string) => (
+              <Route
                 key={capabilityKey}
                 path={capability.route}
                 element={
@@ -72,10 +69,10 @@ function DashBoard() {
                     capabilityKey={capabilityKey}
                     route={`/dashboard${capability.route}`}
                     additionalProps={capability.props}/>
-                  }
-                  />))
-            }
-          {_.map(capabilitiesWithRoutes, (capability: Capability, capabilityKey: string) => (
+                }
+                />))
+          }
+          {_.map(capabilities, (capability: Capability, capabilityKey: string) => (
               <Route
                 key={capabilityKey + '_device'}
                 path={`${capability.route}/:deviceId`}
@@ -84,8 +81,8 @@ function DashBoard() {
                     capabilityKey={capabilityKey}
                     route={`/dashboard${capability.route}`}
                     additionalProps={capability.props}/>
-                  }
-              />
+                }
+                />
             )
           )}
         </Routes>
